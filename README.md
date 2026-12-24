@@ -32,7 +32,7 @@ npm run preview # sert le build de production sur http://localhost:4173
 ```text
 public/                  # favicon ; si /public/logo.png existe, le logo peut y être déposé
 src/
-  config.ts              # CONFIG.whatsapp = {WHATSAPP}, CONFIG.email = {EMAIL}, tagline
+  config.ts              # coordonnées de contact (WhatsApp, e-mail) et tagline
   types.ts               # Entreprise, Demande, Atelier, Machine, Offre, Commande,
                          # ControleQualite, Entretien, Message, rôles et statuts
   data/seed.ts           # 6 demandes, 4 ateliers (Fès/Meknès), 10 entretiens, offres,
@@ -79,6 +79,6 @@ src/
 - Toutes les entreprises, demandes, ateliers, machines, offres, commandes, contrôles qualité et entretiens sont des **données d'exemple** dans `src/data/seed.ts`.
 - Aucun envoi de fichier : les cases « Plan PDF ou STEP » et « Photos » sont des indicateurs de présence, sans stockage ni upload.
 - Aucun paiement, facture réelle, SMS, WhatsApp ou e-mail : la messagerie, l'acceptation d'offre, les décisions qualité, les changements de statut et l'inscription atelier modifient uniquement l'état React en mémoire (réinitialisé au rechargement).
-- Les coordonnées de contact sont des placeholders dans `src/config.ts` : `{WHATSAPP}` et `{EMAIL}`.
+- Les coordonnées de contact affichées dans le pied de page (`src/config.ts`) sont les coordonnées ATITY : WhatsApp `0649929835`, e-mail `atity.ma@gmail.com`.
 - Les alertes 12 h / 18 h sont des badges visuels calculés sur les données d'exemple, sans minuteur ni notification.
 - Le contrôle qualité n'effectue aucune mesure réelle : les cotes et photos sont des emplacements d'exemple.
