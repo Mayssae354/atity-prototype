@@ -21,9 +21,11 @@ npm run test    # 5 tests unitaires de la fonction de tarification (dont les 4 e
 npm run preview # sert le build de production sur http://localhost:4173
 ```
 
-## Déploiement (statique)
+## Déploiement
 
-`npm run build` génère un site statique autonome dans `dist/` (aucun backend, aucun appel API). Ce dossier peut être servi tel quel par n'importe quel hébergeur statique (Netlify, Vercel, Apache/Nginx, IIS...) : `npm run preview` le sert localement sur le port `4173` (accessible aussi sur le réseau local via l'IP de la machine).
+- **En ligne (Vercel)** : https://atity-prototype.vercel.app — projet `mayssae354s-projects/atity-prototype`, connecté au dépôt GitHub ; chaque push sur `main` déclenche un déploiement de production. Configuration dans `vercel.json` (Vite, `npm run build`, `dist`).
+- **Dépôt GitHub** : https://github.com/Mayssae354/atity-prototype
+- **Local** : `npm run build` génère un site statique autonome dans `dist/` (aucun backend, aucun appel API), servi par `npm run preview` sur le port `4173` (accessible sur le réseau local via l'IP de la machine).
 
 ## Structure des dossiers
 
