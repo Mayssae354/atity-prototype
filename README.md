@@ -23,6 +23,12 @@ npm run test    # 5 tests unitaires de la fonction de tarification (dont les 4 e
 npm run preview # sert le build de production sur http://localhost:4173
 ```
 
+## Kanban & suivi (Mayssae & Minko)
+
+- **Tableau GitHub Projects (Kanban)** : https://github.com/users/Mayssae354/projects/6 — colonnes `Todo / In Progress / Done`, champs `Responsable`, `Phase`, `Priorité`, `Avancement` ; 24 issues liées au dépôt.
+- **Milestones** : `M1 · Cadrage v5 & décisions fondateurs`, `M2 · Validation terrain PME (seuil 5/10)`, `M3 · Ateliers qualifiés & non-contournement`, `M4 · Première commande test`, `M5 · Juridique, site & communication`.
+- **Labels** : priorité (`P0 · Blocage`, `P1 · Prioritaire`, `P2 · À planifier`), responsable (`Minko`, `Mayssae`, `Équipe`, `Expert externe`), thèmes (`Terrain PME`, `Ateliers`, `Juridique & fiscal`, `Produit & site`, `Première commande`, `Communication`, `Décision écrite`, `Documentation`).
+
 ## Déploiement
 
 - **En ligne (Vercel)** : https://atity-prototype.vercel.app — projet `mayssae354s-projects/atity-prototype`, connecté au dépôt GitHub ; chaque push sur `main` déclenche un déploiement de production. Configuration dans `vercel.json` (Vite, `npm run build`, `dist`).
