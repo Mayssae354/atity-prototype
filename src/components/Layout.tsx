@@ -109,6 +109,7 @@ export function Layout({
           </div>
           <div>
             <h4 className="font-semibold text-orange mb-3">Contact</h4>
+            <p className="text-xs text-white/60 mb-2">Envoyez votre plan sur WhatsApp ou par e-mail.</p>
             <ul className="space-y-2 text-sm text-white/80">
               <li>WhatsApp : <span className="font-mono text-white">{CONFIG.whatsapp}</span></li>
               <li>E-mail : <span className="font-mono text-white">{CONFIG.email}</span></li>

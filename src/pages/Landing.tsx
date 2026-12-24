@@ -47,7 +47,7 @@ export function Landing({ onCta }: { onCta: () => void }) {
                   ['Pièce', 'Arbre de transmission Ø40'],
                   ['Matière', 'Acier C45'],
                   ['Quantité', '2 pièces'],
-                  ['Délai', '48 h'],
+                  ['Chiffrage', 'Sous 48 h'],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between text-sm border-b border-white/10 pb-2">
                     <span className="text-white/60">{k}</span>
