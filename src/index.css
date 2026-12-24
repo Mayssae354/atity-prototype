@@ -1,0 +1,51 @@
+﻿@import "tailwindcss";
+
+:root {
+  --navy: #0B1F44;
+  --orange: #F7941D;
+  --gray: #E6EAF0;
+  --gray-light: #F5F7FA;
+  --ink: #1a2a3a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+@theme {
+  --color-navy: #0B1F44;
+  --color-navy-dark: #07152e;
+  --color-orange: #F7941D;
+  --color-orange-dark: #e07f0a;
+  --color-atifog: #E6EAF0;
+  --color-atifog-light: #F5F7FA;
+  --font-sans: 'Poppins', system-ui, sans-serif;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 bg-orange text-white font-semibold px-6 py-3 rounded-lg hover:bg-orange-dark transition-colors shadow-sm;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 bg-white text-navy font-semibold px-6 py-3 rounded-lg border-2 border-navy/10 hover:border-orange hover:text-orange transition-colors;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 text-navy font-medium px-4 py-2 rounded-lg hover:bg-atifog transition-colors;
+}
+.card {
+  @apply bg-white rounded-2xl border border-atifog shadow-sm;
+}
+.input {
+  @apply w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-orange/30 focus:border-orange transition;
+}
+.label {
+  @apply block text-sm font-medium text-navy mb-1.5;
+}
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+}
