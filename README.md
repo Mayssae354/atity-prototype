@@ -4,6 +4,8 @@
 
 > ATITY est un tiers de confiance au Maroc (Fès-Meknès) pour trouver des ateliers qualifiés, piloter le dossier et contrôler la qualité de pièces usinées sur mesure. ATITY n'est ni le fabricant ni le vendeur de la pièce : l'atelier fabrique et facture la pièce, ATITY facture son service.
 
+**Source de vérité** : les conversations WhatsApp (`Minko.zip`, `ATITY.zip`) et le script validé de la vidéo de présentation, qui actent le cap **ATITY / v5** (100 % Maroc, 48 h max, 2 BC 50/50, tarif 300/500 DH ou 10 % HT, urgence +50 % sur la prestation avec accord écrit). Le PDF « Cahier des charges - Site prototype (MVP concierge) » est une **version antérieure** (ITRI, Europe, DDP/EUR.1, commission 20 %) remplacée par ces décisions ; ses règles obsolètes ne sont pas implémentées.
+
 ## Lancer le projet
 
 ```bash
