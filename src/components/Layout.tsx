@@ -25,10 +25,10 @@ const navByRole: Record<Role, { id: string; label: string }[]> = {
   ],
 };
 
+// L'espace « équipe » est un outil interne : il n'est pas proposé aux visiteurs.
 const ROLES: { id: Role; label: string; page: string }[] = [
   { id: 'client', label: 'PME', page: 'suivi' },
   { id: 'atelier', label: 'Atelier', page: 'atelier-inscription' },
-  { id: 'equipe', label: 'Équipe', page: 'dashboard' },
 ];
 
 export function Layout({

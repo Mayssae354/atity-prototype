@@ -19,7 +19,6 @@ const PROBLEME = [
 const ESPACES: { role: Role; page: string; titre: string; texte: string; action: string }[] = [
   { role: 'client', page: 'suivi', titre: 'PME industrielle', texte: 'Déposer un besoin, comparer, suivre la fabrication et consulter le contrôle.', action: "Ouvrir l'espace client" },
   { role: 'atelier', page: 'atelier-inscription', titre: 'Atelier CNC', texte: 'Présenter ses machines et recevoir des demandes adaptées à ses capacités.', action: "Ouvrir l'espace atelier" },
-  { role: 'equipe', page: 'dashboard', titre: 'Équipe ATITY', texte: 'Qualifier les demandes, consulter les ateliers et piloter chaque dossier.', action: "Ouvrir l'espace équipe" },
 ];
 
 export function Landing({ onEssayer, onEspace }: { onEssayer: () => void; onEspace: (role: Role, page: string) => void }) {
@@ -91,7 +90,7 @@ export function Landing({ onEssayer, onEspace }: { onEssayer: () => void; onEspa
         <div className="max-w-7xl mx-auto px-5 py-16 md:py-24">
           <Reveal>
             <h2 className="titre !text-white">Entrez dans le prototype</h2>
-            <p className="text-lg text-white/80 mt-3">Trois espaces à explorer, avec des données d&apos;exemple.</p>
+            <p className="text-lg text-white/80 mt-3">Deux espaces à explorer, avec des données d&apos;exemple.</p>
           </Reveal>
           <div className="mt-10 border-t border-white/20">
             {ESPACES.map((e, i) => (
