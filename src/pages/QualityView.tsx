@@ -1,4 +1,4 @@
-﻿import type { ControleQualite, Demande } from '../types';
+import type { ControleQualite, Demande } from '../types';
 import { formatDate } from '../lib/pricing';
 import { StatusBadge } from '../lib/ui';
 
@@ -14,7 +14,7 @@ export function QualityView({
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <p className="text-orange font-semibold text-sm uppercase tracking-wider">Qualité</p>
+        <p className="text-orange-ink font-semibold text-sm">Qualité</p>
         <h1 className="text-3xl font-extrabold text-navy mt-1">Contrôle qualité avant livraison</h1>
         <p className="text-slate-600 mt-2">Chaque pièce est contrôlée avant livraison. La livraison n&apos;est débloquée que si le contrôle est conforme.</p>
       </div>

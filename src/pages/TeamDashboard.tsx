@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Atelier, Demande, Offre } from '../types';
 import { calculerFraisService, formatDH, formatDate } from '../lib/pricing';
 import { AtelierBadgePill, StatusBadge } from '../lib/ui';
@@ -39,7 +39,7 @@ export function TeamDashboard({
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-orange font-semibold text-sm uppercase tracking-wider">Équipe ATITY — Minko (terrain, ateliers, QC) · Mayssae (tech, suivi)</p>
+          <p className="text-orange-ink font-semibold text-sm">Équipe ATITY — Minko (terrain, ateliers, QC) · Mayssae (tech, suivi)</p>
           <h1 className="text-3xl font-extrabold text-navy mt-1">Tableau de bord</h1>
           <p className="text-slate-600 mt-2">Pilotage des dossiers, ateliers qualifiés et offres. Données d&apos;exemple.</p>
         </div>
@@ -61,7 +61,7 @@ export function TeamDashboard({
       </div>
 
       {tab === 'kanban' && (
-        <div className="flex gap-4 overflow-x-auto pb-4">
+        <div className="relative flex gap-4 overflow-x-auto pb-4">
           {KANBAN.map((s) => (
             <div key={s} className="w-64 shrink-0 bg-atifog/60 rounded-2xl p-3 border border-atifog">
               <div className="flex items-center justify-between mb-3">

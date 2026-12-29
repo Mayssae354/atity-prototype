@@ -1,164 +1,126 @@
-﻿import { CONFIG } from '../config';
+import { CONFIG } from '../config';
 import { JourneyTimeline } from '../components/JourneyTimeline';
+import { PartDemo } from '../components/PartDemo';
+import { Reveal } from '../lib/motion';
+import type { Role } from '../types';
 
-export function Landing({ onCta }: { onCta: () => void }) {
+const SOLUTION = [
+  { img: '/img/plan.webp', alt: 'Pièces usinées posées sur un plan technique', titre: 'Un devis rapide', texte: 'Le client envoie son plan et reçoit une offre claire. Notre cible : le devis instantané.' },
+  { img: '/img/usinage.webp', alt: "Fraiseuse CNC en cours d'usinage", titre: 'Un suivi par étapes', texte: 'Un seul interlocuteur. Le client sait où en est sa pièce, du lancement à la livraison.' },
+  { img: '/img/controle.webp', alt: "Mesure d'une pièce au pied à coulisse", titre: 'Un contrôle avant départ', texte: 'Les cotes demandées sont mesurées. Une pièce non conforme repart en reprise.' },
+];
+
+const PROBLEME = [
+  { chiffre: '3 à 4 semaines', texte: "d'attente pour une pièce" },
+  { chiffre: '48 h minimum', texte: 'pour recevoir un simple devis' },
+  { chiffre: 'Invisibles', texte: 'des ateliers existent, mais on ne les trouve pas' },
+];
+
+const ESPACES: { role: Role; page: string; titre: string; texte: string; action: string }[] = [
+  { role: 'client', page: 'suivi', titre: 'PME industrielle', texte: 'Déposer un besoin, comparer, suivre la fabrication et consulter le contrôle.', action: "Ouvrir l'espace client" },
+  { role: 'atelier', page: 'atelier-inscription', titre: 'Atelier CNC', texte: 'Présenter ses machines et recevoir des demandes adaptées à ses capacités.', action: "Ouvrir l'espace atelier" },
+  { role: 'equipe', page: 'dashboard', titre: 'Équipe ATITY', texte: 'Qualifier les demandes, consulter les ateliers et piloter chaque dossier.', action: "Ouvrir l'espace équipe" },
+];
+
+export function Landing({ onEssayer, onEspace }: { onEssayer: () => void; onEspace: (role: Role, page: string) => void }) {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-navy text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <div className="bg-white">
+      <section className="hero text-white">
+        <div className="max-w-7xl mx-auto px-5 pt-10 pb-14 md:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center">
           <div>
-            <p className="inline-flex items-center gap-2 text-orange font-semibold text-sm mb-4 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-orange" />
-              Service pour PME industrielles — {CONFIG.serviceArea}
-            </p>
-            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              Un point d&apos;entrée unique au Maroc pour vos <span className="text-orange">pièces usinées</span>.
+            <h1 className="monte text-[2.6rem] leading-[1.08] md:text-6xl font-bold tracking-tight text-balance">
+              Du plan à la pièce <span className="text-orange">contrôlée</span>
             </h1>
-            <p className="mt-5 text-white/80 text-lg max-w-xl">
-              ATITY vous aide à trouver un atelier qualifié, piloter le dossier et contrôler la qualité avant livraison. Pièces sur mesure, petites séries, pièces de rechange.
+            <p className="monte mt-5 text-lg text-white/85 max-w-xl leading-relaxed" style={{ animationDelay: '.12s' }}>
+              ATITY relie les PME industrielles aux ateliers CNC de <span className="whitespace-nowrap">Fès-Meknès</span>. Un seul interlocuteur, un suivi à chaque étape, une pièce mesurée avant le départ.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={onCta} className="btn-primary text-base px-7 py-3.5">
-                Envoyer votre plan
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </button>
-              <a href="#comment-ca-marche" className="btn-secondary bg-transparent text-white border-white/25 hover:bg-white/10 hover:text-white hover:border-white/40">
-                Voir comment ça marche
-              </a>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-              <span className="flex items-center gap-2"><span className="text-orange">✓</span> Offre sous 48 h maximum</span>
-              <span className="flex items-center gap-2"><span className="text-orange">✓</span> Suivi humain WhatsApp / téléphone</span>
-              <span className="flex items-center gap-2"><span className="text-orange">✓</span> Contrôle qualité avant livraison</span>
+            <div className="monte mt-7 flex flex-wrap gap-3" style={{ animationDelay: '.24s' }}>
+              <button onClick={onEssayer} className="btn-primary">Essayer avec un exemple</button>
+              <button onClick={() => onEspace('client', 'suivi')} className="btn-clair">Voir un dossier suivi</button>
             </div>
           </div>
-          <div className="relative">
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <p className="text-white/60 text-xs uppercase tracking-wider">Dossier exemple</p>
-                  <p className="font-bold text-lg">ATITY-0001</p>
-                </div>
-                <span className="badge bg-orange/20 text-orange">En fabrication</span>
-              </div>
-              <div className="space-y-3">
-                {[
-                  ['Pièce', 'Arbre de transmission Ø40'],
-                  ['Matière', 'Acier C45'],
-                  ['Quantité', '2 pièces'],
-                  ['Chiffrage', 'Sous 48 h'],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between text-sm border-b border-white/10 pb-2">
-                    <span className="text-white/60">{k}</span>
-                    <span className="font-medium">{v}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 bg-white/5 rounded-xl p-4">
-                <p className="text-xs text-white/60 mb-2">Avancement</p>
-                <div className="flex gap-1.5">
-                  {[1,2,3,4,5,6,7].map((i) => (
-                    <div key={i} className={`h-2 flex-1 rounded-full ${i <= 5 ? 'bg-orange' : 'bg-white/15'}`} />
-                  ))}
-                </div>
-                <p className="text-xs text-white/70 mt-2">Étape 5/7 — Suivi de production</p>
-              </div>
-            </div>
-            <div className="absolute -bottom-4 -left-4 bg-orange text-navy font-bold px-4 py-3 rounded-2xl shadow-lg text-sm">
-              2 bons de commande<br /><span className="font-medium text-navy/80">Pièce + Service ATITY</span>
-            </div>
-          </div>
+          <div className="monte min-w-0" style={{ animationDelay: '.3s' }}><PartDemo /></div>
         </div>
       </section>
 
-      {/* 3 cards */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="max-w-2xl">
-          <p className="text-orange font-semibold text-sm uppercase tracking-wider">Ce que fait ATITY</p>
-          <h2 className="text-3xl font-extrabold text-navy mt-2">Un service clair, du besoin à la livraison.</h2>
-          <p className="text-slate-600 mt-3">ATITY n&apos;est pas le fabricant. L&apos;atelier qualifié fabrique et facture la pièce. ATITY facture son service : sourcing, suivi et contrôle qualité.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {[
-            { n: '01', title: 'Trouver les ateliers', desc: "Vous envoyez votre besoin. ATITY consulte des ateliers qualifiés dans la zone Fès-Meknès et compare les prix et délais.", icon: '🔎' },
-            { n: '02', title: 'Piloter le dossier', desc: "Un interlocuteur suit le dossier, relance les ateliers et vous informe à chaque étape. Référence ATITY sur tous les échanges.", icon: '📋' },
-            { n: '03', title: 'Contrôler la qualité', desc: "Avant livraison, les cotes clés sont contrôlées. Une pièce non conforme déclenche une reprise immédiate chez l'atelier.", icon: '✅' },
-          ].map((c) => (
-            <div key={c.n} className="card p-6 hover:shadow-md transition-shadow">
-              <div className="flex items-start justify-between">
-                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center text-2xl">{c.icon}</div>
-                <span className="text-3xl font-extrabold text-atifog">{c.n}</span>
-              </div>
-              <h3 className="text-xl font-bold text-navy mt-5">{c.title}</h3>
-              <p className="text-slate-600 mt-2 text-sm leading-relaxed">{c.desc}</p>
-            </div>
-          ))}
+      <section className="max-w-7xl mx-auto px-5 py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <Reveal><img src="/img/tourneur.webp" width="900" height="760" loading="lazy" alt="Tourneur au travail dans un petit atelier" className="rounded-2xl w-full aspect-[4/3] object-cover" /></Reveal>
+        <div>
+          <Reveal><h2 className="titre">Les machines existent. Les trouver prend trop de temps.</h2></Reveal>
+          <dl className="mt-8 space-y-6">
+            {PROBLEME.map((p, i) => (
+              <Reveal key={p.chiffre} delay={i * 110}>
+                <dt className="text-3xl md:text-4xl font-bold text-navy tracking-tight">{p.chiffre}</dt>
+                <dd className="text-lg text-slate-600 mt-1">{p.texte}</dd>
+              </Reveal>
+            ))}
+          </dl>
+          <p className="mt-7 text-sm text-slate-500">D&apos;après nos échanges avec des acheteurs industriels et un spécialiste du sourcing.</p>
         </div>
       </section>
 
-      {/* Journey */}
-      <section id="comment-ca-marche" className="bg-white border-y border-atifog">
-        <div className="max-w-7xl mx-auto px-4 py-16">
-          <div className="max-w-2xl mb-10">
-            <p className="text-orange font-semibold text-sm uppercase tracking-wider">Le parcours</p>
-            <h2 className="text-3xl font-extrabold text-navy mt-2">7 étapes, du besoin à la livraison.</h2>
-            <p className="text-slate-600 mt-3">Vous êtes informé à chaque étape. La livraison n&apos;est déclenchée qu&apos;après contrôle qualité conforme.</p>
+      <section className="bg-atifog-light">
+        <div className="max-w-7xl mx-auto px-5 py-16 md:py-24">
+          <Reveal><h2 className="titre max-w-2xl">Un service simple, du besoin à la livraison</h2></Reveal>
+          <div className="grid md:grid-cols-3 gap-8 mt-10">
+            {SOLUTION.map((s, i) => (
+              <Reveal key={s.titre} delay={i * 120}>
+                <div className="vignette"><img src={s.img} width="760" height="560" loading="lazy" alt={s.alt} /></div>
+                <h3 className="text-xl font-bold text-navy mt-5">{s.titre}</h3>
+                <p className="text-slate-600 mt-2 leading-relaxed">{s.texte}</p>
+              </Reveal>
+            ))}
           </div>
-          <JourneyTimeline status="en fabrication" />
-        </div>
-      </section>
-
-      {/* 2 BC explainer */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-10 items-start">
-          <div>
-            <p className="text-orange font-semibold text-sm uppercase tracking-wider">Transparence</p>
-            <h2 className="text-3xl font-extrabold text-navy mt-2">2 bons de commande, 2 factures.</h2>
-            <p className="text-slate-600 mt-3">
-              Pour une clarté totale : la pièce et le service ATITY sont séparés. L&apos;atelier fabrique et facture la pièce. ATITY facture le service de sourcing, suivi et contrôle qualité.
+          <Reveal className="mt-12">
+            <p className="text-lg text-navy max-w-3xl leading-relaxed">
+              <strong>L&apos;atelier fabrique et facture la pièce. ATITY facture son service.</strong> Deux bons de commande séparés, pour que chacun sache ce qu&apos;il paie.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-slate-700">
-              <li className="flex gap-3"><span className="text-orange font-bold">•</span><span><strong>BC 1 — Pièce :</strong> payé à l&apos;atelier qualifié qui fabrique.</span></li>
-              <li className="flex gap-3"><span className="text-orange font-bold">•</span><span><strong>BC 2 — Service ATITY :</strong> payé à ATITY (sourcing, suivi, contrôle).</span></li>
-              <li className="flex gap-3"><span className="text-orange font-bold">•</span><span><strong>Même échéancier :</strong> 50 % à la commande, 50 % à la validation.</span></li>
-              <li className="flex gap-3"><span className="text-orange font-bold">•</span><span>Transport et matière sont hors service. Activité limitée au Maroc (Fès-Meknès).</span></li>
-            </ul>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {[
-              { title: 'BC 1 — Pièce', to: 'Atelier qualifié', color: 'border-navy/20' },
-              { title: 'BC 2 — Service ATITY', to: 'ATITY', color: 'border-orange/40' },
-            ].map((bc) => (
-              <div key={bc.title} className={`card p-5 border-2 ${bc.color}`}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Bon de commande</p>
-                <h3 className="font-bold text-navy mt-1">{bc.title}</h3>
-                <p className="text-sm text-slate-600 mt-1">Bénéficiaire : {bc.to}</p>
-                <div className="mt-5 space-y-3">
-                  <div>
-                    <div className="flex justify-between text-xs mb-1"><span className="font-medium text-slate-700">50% à la commande</span><span className="text-green-600">Acompte</span></div>
-                    <div className="h-2.5 bg-atifog rounded-full overflow-hidden"><div className="h-full bg-green-500 w-1/2 rounded-full" /></div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs mb-1"><span className="font-medium text-slate-700">50% à la validation</span><span className="text-slate-400">Solde</span></div>
-                    <div className="h-2.5 bg-atifog rounded-full overflow-hidden"><div className="h-full bg-slate-300 w-0 rounded-full" /></div>
-                  </div>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-4">Même échéancier pour les deux BC.</p>
-              </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="comment-ca-marche" className="max-w-7xl mx-auto px-5 py-16 md:py-24">
+        <Reveal>
+          <h2 className="titre">Sept étapes, visibles par le client</h2>
+          <p className="text-lg text-slate-600 mt-3 mb-10">Ici, un dossier d&apos;exemple en cours de fabrication.</p>
+        </Reveal>
+        <JourneyTimeline status="en fabrication" />
+      </section>
+
+      <section className="bg-navy text-white">
+        <div className="max-w-7xl mx-auto px-5 py-16 md:py-24">
+          <Reveal>
+            <h2 className="titre !text-white">Entrez dans le prototype</h2>
+            <p className="text-lg text-white/80 mt-3">Trois espaces à explorer, avec des données d&apos;exemple.</p>
+          </Reveal>
+          <div className="mt-10 border-t border-white/20">
+            {ESPACES.map((e, i) => (
+              <Reveal key={e.role} delay={i * 100}>
+                <button onClick={() => onEspace(e.role, e.page)} className="espace">
+                  <span className="text-2xl font-bold">{e.titre}</span>
+                  <span className="text-white/80 leading-relaxed">{e.texte}</span>
+                  <span className="espace-action">
+                    {e.action}
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+                  </span>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-atifog-light border-t border-atifog">
-        <div className="max-w-7xl mx-auto px-4 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-navy">Une pièce à fabriquer ou remplacer ?</h2>
-            <p className="text-slate-600 mt-2">Envoyez votre plan, une photo ou vos mesures. Réponse sous 48 h maximum.</p>
-          </div>
-          <button onClick={onCta} className="btn-primary text-base px-7 py-3.5 shrink-0">Envoyer votre plan</button>
+      <section className="final text-white">
+        <div className="max-w-7xl mx-auto px-5 py-20 md:py-32">
+          <Reveal>
+            <h2 className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight max-w-4xl text-balance">
+              L&apos;industrie marocaine qui travaille pour l&apos;industrie marocaine
+            </h2>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={`https://wa.me/212${CONFIG.whatsapp.slice(1)}`} target="_blank" rel="noreferrer" className="btn-primary">Nous écrire sur WhatsApp</a>
+              <a href={`mailto:${CONFIG.email}`} className="btn-clair">Envoyer un e-mail</a>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

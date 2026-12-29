@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { AtelierBadgePill } from '../lib/ui';
 import type { Atelier, Machine } from '../types';
 
@@ -61,7 +61,7 @@ export function WorkshopRegistration({ onRegister }: { onRegister: (a: Atelier) 
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-orange font-semibold text-sm uppercase tracking-wider">Espace atelier</p>
+          <p className="text-orange-ink font-semibold text-sm">Espace atelier</p>
           <h1 className="text-3xl font-extrabold text-navy mt-1">Inscription atelier</h1>
           <p className="text-slate-600 mt-2">Renseignez vos capacités d&apos;usinage. Votre taux horaire reste confidentiel.</p>
         </div>

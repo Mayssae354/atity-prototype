@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Layout } from './components/Layout';
 import { RoleContext } from './lib/ui';
 import { calculerFraisService } from './lib/pricing';
@@ -23,7 +23,23 @@ import type { Atelier, Commande, ControleQualite, Demande, Entreprise, Message, 
 
 export default function App() {
   const [role, setRole] = useState<Role>('client');
-  const [page, setPage] = useState('landing');
+  const [page, setPageState] = useState('landing');
+  const [exemple, setExemple] = useState(false);
+
+  // Chaque page entre dans l'historique : le bouton « retour » du téléphone reste dans le site.
+  const setPage = useCallback((p: string) => {
+    setExemple(false);
+    setPageState(p);
+    window.history.pushState({ page: p }, '');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  useEffect(() => {
+    const retour = (e: PopStateEvent) => setPageState(e.state?.page ?? 'landing');
+    window.addEventListener('popstate', retour);
+    return () => window.removeEventListener('popstate', retour);
+  }, []);
+
   const [selectedDemandeId, setSelectedDemandeId] = useState<string | null>('d1');
 
   const [demandes, setDemandes] = useState<Demande[]>(seedDemandes);
@@ -145,8 +161,13 @@ export default function App() {
   return (
     <RoleContext.Provider value={{ role, setRole }}>
       <Layout page={page} setPage={setPage}>
-        {page === 'landing' && <Landing onCta={() => setPage('demande')} />}
-        {page === 'demande' && <DemandeForm onSubmit={handleNewDemande} nextReference={nextReference} />}
+        {page === 'landing' && (
+          <Landing
+            onEssayer={() => { setRole('client'); setPage('demande'); setExemple(true); }}
+            onEspace={(r, p) => { setRole(r); setPage(p); }}
+          />
+        )}
+        {page === 'demande' && <DemandeForm key={String(exemple)} exemple={exemple} onSubmit={handleNewDemande} onVoirDossier={() => setPage('suivi')} nextReference={nextReference} />}
         {(page === 'suivi' || page === 'offre') && (
           <ClientDossiers
             demandes={demandes}

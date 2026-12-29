@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import type { Demande, Entreprise } from '../types';
 
 type FormData = {
@@ -16,9 +16,16 @@ const initial: FormData = {
   tolerances: '', traitementSurface: '', controleDemande: '', delaiSouhaite: '', consentement: false,
 };
 
-export function DemandeForm({ onSubmit, nextReference }: { onSubmit: (d: Demande, e: Omit<Entreprise, 'id'>) => void; nextReference: string }) {
+const EXEMPLE: FormData = {
+  entreprise: 'PME Exemple', nom: 'Contact Exemple', fonction: 'Responsable maintenance', email: 'contact@pme.exemple.ma', whatsapp: '+212 6 00 00 00 00', villeLivraison: 'Fès',
+  designation: 'Arbre de transmission Ø40 (Exemple)', machine: 'Convoyeur', marque: 'Exemple', referenceMachine: 'EX-01', typePiece: 'Pièce de rechange',
+  urgence: 'Normal', hasPlan: true, hasPhoto: false, mesuresCles: 'Ø40 h7, longueur 320 mm', matiere: 'Acier C45', procede: 'Tournage CNC', quantite: 2,
+  tolerances: '±0,02 mm', traitementSurface: 'Aucun', controleDemande: 'Cotes fonctionnelles', delaiSouhaite: '5 jours', consentement: false,
+};
+
+export function DemandeForm({ exemple = false, onSubmit, onVoirDossier, nextReference }: { exemple?: boolean; onSubmit: (d: Demande, e: Omit<Entreprise, 'id'>) => void; onVoirDossier: () => void; nextReference: string }) {
   const [step, setStep] = useState(0);
-  const [data, setData] = useState<FormData>(initial);
+  const [data, setData] = useState<FormData>(exemple ? EXEMPLE : initial);
   const [submitted, setSubmitted] = useState<Demande | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -86,8 +93,8 @@ export function DemandeForm({ onSubmit, nextReference }: { onSubmit: (d: Demande
     return (
       <div className="max-w-3xl mx-auto px-4 py-12">
         <div className="card p-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-3xl mx-auto">✓</div>
-          <p className="text-orange font-semibold text-sm uppercase tracking-wider mt-5">Demande reçue</p>
+          <div className="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-3xl mx-auto coche">✓</div>
+          <p className="text-orange-ink font-semibold text-sm mt-5">Demande reçue</p>
           <h1 className="text-3xl font-extrabold text-navy mt-2">Référence {submitted.reference}</h1>
           <p className="text-slate-600 mt-4 max-w-xl mx-auto">
             Votre demande a bien été enregistrée. L&apos;équipe ATITY revient vers vous avec une <strong>offre claire sous 48 h maximum</strong>.
@@ -99,6 +106,7 @@ export function DemandeForm({ onSubmit, nextReference }: { onSubmit: (d: Demande
             <div className="flex justify-between py-1"><span className="text-slate-500">Urgence</span><span className="font-medium">{submitted.urgence}</span></div>
             <div className="flex justify-between py-1"><span className="text-slate-500">Ville</span><span className="font-medium">{submitted.villeLivraison}</span></div>
           </div>
+          <button type="button" onClick={onVoirDossier} className="btn-primary mt-6">Voir le suivi du dossier</button>
           <p className="text-xs text-slate-500 mt-6">Aperçu prototype — aucune demande réelle n&apos;est envoyée.</p>
         </div>
       </div>
@@ -108,9 +116,14 @@ export function DemandeForm({ onSubmit, nextReference }: { onSubmit: (d: Demande
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <p className="text-orange font-semibold text-sm uppercase tracking-wider">Nouvelle demande</p>
+        <p className="text-orange-ink font-semibold text-sm">Nouvelle demande</p>
         <h1 className="text-3xl font-extrabold text-navy mt-1">Envoyer votre plan</h1>
         <p className="text-slate-600 mt-2">Décrivez votre besoin. ATITY vous répond avec une offre claire sous 48 h maximum.</p>
+      </div>
+
+      <div className="mb-6 rounded-xl bg-white border border-atifog p-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-slate-700">{data === EXEMPLE ? "Un exemple est déjà rempli : cliquez sur Continuer jusqu'à l'envoi." : 'Pas de pièce sous la main ?'}</p>
+        {data !== EXEMPLE && <button type="button" onClick={() => { setData(EXEMPLE); setErrors([]); }} className="btn-secondary !py-2">Remplir avec un exemple</button>}
       </div>
 
       {/* Stepper */}

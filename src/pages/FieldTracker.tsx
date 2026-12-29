@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react';
+import { useMemo } from 'react';
 import type { Entretien } from '../types';
 import { formatDate } from '../lib/pricing';
 
@@ -14,7 +14,7 @@ export function FieldTracker({ entretiens }: { entretiens: Entretien[] }) {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <p className="text-orange font-semibold text-sm uppercase tracking-wider">Test terrain</p>
+        <p className="text-orange-ink font-semibold text-sm">Test terrain</p>
         <h1 className="text-3xl font-extrabold text-navy mt-1">Entretiens terrain</h1>
         <p className="text-slate-600 mt-2">Suivi des entretiens et critère Go / No-Go. Données d&apos;exemple.</p>
       </div>

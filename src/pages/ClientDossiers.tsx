@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { calculerFraisService, formatDH, formatDate } from '../lib/pricing';
 import type { Demande, Offre, Commande, Message } from '../types';
 import { JourneyTimeline } from '../components/JourneyTimeline';
@@ -40,21 +40,21 @@ export function ClientDossiers({
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <p className="text-orange font-semibold text-sm uppercase tracking-wider">Espace client (Exemple)</p>
+        <p className="text-orange-ink font-semibold text-sm">Espace client (Exemple)</p>
         <h1 className="text-3xl font-extrabold text-navy mt-1">Mes dossiers</h1>
         <p className="text-slate-600 mt-2">Suivez chaque demande avec sa référence ATITY, son avancement et les échanges.</p>
       </div>
 
-      <div className="grid lg:grid-cols-[320px_1fr] gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[320px_minmax(0,1fr)] gap-6">
         {/* List */}
         <div className="card p-3 self-start">
           <h2 className="font-semibold text-navy px-2 py-2">Dossiers</h2>
-          <div className="space-y-2">
+          <div className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-2 lg:overflow-visible lg:pb-0">
             {demandes.map((d) => (
               <button
                 key={d.id}
                 onClick={() => { onSelectDemande(d.id); setTab('suivi'); }}
-                className={`w-full text-left p-3 rounded-xl border transition ${selected?.id === d.id ? 'border-orange bg-orange/5' : 'border-transparent hover:bg-atifog-light'}`}
+                className={`w-60 shrink-0 lg:w-full text-left p-3 rounded-xl border transition ${selected?.id === d.id ? 'border-orange bg-orange/5' : 'border-transparent hover:bg-atifog-light'}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-navy text-sm">{d.reference}</span>
